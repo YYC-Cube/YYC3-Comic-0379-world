@@ -1,0 +1,41 @@
+name: Docs & Portal Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate README, four-piece docs and portal metadata
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s public/CNAME || test -s Public/CNAME
+          test -s public/yyc3-family.png || test -s Public/yyc3-family.png
+          grep -q 'yyc3-family.png' README.md
+          grep -q 'yyc3:standard-badges' README.md
+          grep -q 'yyc3:architecture' README.md
+          grep -q 'yyc3:dev-docs' README.md
+          grep -q '言启象限 | 语枢未来' README.md
+          for name in 00-项目现状审核报告.md 01-任务规划与节点目标.md 02-执行日志与进度跟踪.md 03-总结文档与状态同步.md; do
+            test -s "docs/yyc3-top-20261224/$name"
+            first_line="$(head -n 1 "docs/yyc3-top-20261224/$name" | tr -d '\r')"
+            test "$first_line" = "---"
+            grep -q '^file: ' "docs/yyc3-top-20261224/$name"
+          done
+          for f in CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md LICENSE; do
+            test -s "$f"
+          done
