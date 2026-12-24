@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0379 世界漫画工程 · 0379-world.yyc3.top</title>
+  <meta name="description" content="围绕 0379 世界观构建的漫画与叙事内容工程。 — YYC3-Comic-0379-world 围绕 0379 世界世界观组织漫画与叙事创作资产，借助 Python 工具链处理内容生成与工程流程，持续扩展故事世界。">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EW%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a2e;
+      --surface: rgba(255,255,255,.03); --surface-hover: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.08); --border-hover: rgba(255,255,255,.15);
+      --text: #f1f1f6; --text2: rgba(255,255,255,.65); --text3: rgba(255,255,255,.35);
+      --accent-v: #8b5cf6; --accent-c: #06b6d4; --accent-e: #22c55e;
+      --accent-r: #ef4444; --accent-o: #f59e0b; --accent-p: #ec4899;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', 'STSong', 'Noto Serif CJK SC', Georgia, serif;
+      --font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+      --radius-xs: 4px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+      --radius-xl: 24px; --radius-full: 9999px;
+      --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-lg: 18px;
+      --fs-xl: 20px; --fs-2xl: 24px; --fs-3xl: 30px;
+      --fs-display: clamp(34px, 5vw, 58px); --fs-section: clamp(24px, 3vw, 34px);
+      --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+      --shadow-xs: 0 1px 2px rgba(0,0,0,.20); --shadow-sm: 0 1px 3px rgba(0,0,0,.25);
+      --shadow-md: 0 4px 6px rgba(0,0,0,.28); --shadow-lg: 0 10px 15px rgba(0,0,0,.32);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,.36);
+      --icon-xs: 14px; --icon-sm: 16px; --icon-md: 18px; --icon-lg: 24px; --icon-xl: 32px;
+      --icon-btn: 34px; --icon-tap: 44px;
+      --sidebar-w: 280px;
+      --logo-fg: #ffffff;
+      --on-accent: #0a0a0f;
+      --overlay: rgba(0,0,0,.55);
+      --ease: cubic-bezier(.4, 0, .2, 1);
+    }
+    .light {
+      --bg: #f5f5f0; --bg2: #e8e8e3; --bg3: #ddd;
+      --surface: rgba(0,0,0,.02); --surface-hover: rgba(0,0,0,.05);
+      --border: rgba(0,0,0,.08); --border-hover: rgba(0,0,0,.15);
+      --text: #1a1a2e; --text2: rgba(0,0,0,.55); --text3: rgba(0,0,0,.3);
+      --shadow-xs: 0 1px 2px rgba(0,0,0,.05); --shadow-sm: 0 1px 3px rgba(0,0,0,.07);
+      --shadow-md: 0 4px 6px rgba(0,0,0,.08); --shadow-lg: 0 10px 15px rgba(0,0,0,.10);
+      --shadow-xl: 0 20px 25px rgba(0,0,0,.12);
+      --overlay: rgba(0,0,0,.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: var(--fs-base); line-height: 1.6;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    ::selection { background: color-mix(in srgb, var(--accent-v) 30%, transparent); }
+    * { scrollbar-width: thin; scrollbar-color: var(--border-hover) transparent; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: var(--radius-full); }
+    :focus-visible { outline: 2px solid var(--accent-c); outline-offset: 3px; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link {
+      position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-160%);
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+      background: var(--bg3); color: var(--text); border: 1px solid var(--border-hover);
+      text-decoration: none; font-size: var(--fs-sm); font-weight: var(--fw-semibold);
+      transition: transform .2s var(--ease);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .icon { width: var(--icon-md); height: var(--icon-md); flex: 0 0 auto; display: block; }
+    .app { display: flex; min-height: 100dvh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 40; width: var(--sidebar-w);
+      display: flex; flex-direction: column; gap: var(--space-5);
+      padding: var(--space-5) var(--space-4); background: var(--bg2);
+      border-right: 1px solid var(--border); transition: transform .3s var(--ease);
+    }
+    .main { flex: 1; min-width: 0; margin-left: var(--sidebar-w); display: flex; flex-direction: column; }
+    @media (min-width: 769px) {
+      .app.sidebar-collapsed .sidebar { transform: translateX(-100%); }
+      .app.sidebar-collapsed .main { margin-left: 0; }
+    }
+    .sidebar-overlay { position: fixed; inset: 0; z-index: 35; background: var(--overlay); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+    .brand { display: flex; align-items: center; gap: var(--space-3); min-height: var(--icon-tap); text-decoration: none; border-radius: var(--radius-sm); }
+    .logo-mark {
+      width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center;
+      border-radius: var(--radius-sm); color: var(--logo-fg);
+      background: linear-gradient(135deg, var(--accent-v), var(--accent-c));
+      font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: var(--fw-bold); line-height: 1;
+    }
+    .brand-copy { display: flex; flex-direction: column; min-width: 0; }
+    .brand-copy strong { font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.35; }
+    .brand-sub { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .06em; color: var(--text2); line-height: 1.5; overflow-wrap: anywhere; }
+    .side-pill { display: inline-flex; align-items: center; padding: 4px var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-full); font-size: var(--fs-xs); color: var(--text2); }
+    .nav { display: flex; flex-direction: column; gap: var(--space-1); }
+    .nav-link {
+      display: flex; align-items: center; gap: var(--space-3); min-height: var(--icon-tap);
+      padding: 0 var(--space-3); border-radius: var(--radius-sm); text-decoration: none;
+      color: var(--text2); font-size: var(--fs-sm); font-weight: var(--fw-medium);
+      transition: background-color .2s var(--ease), color .2s var(--ease);
+    }
+    .nav-link:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-link.active { background: var(--surface-hover); color: var(--text); }
+    .nav-num { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); width: 20px; }
+    .nav-link.active .nav-num { color: var(--accent-c); }
+    .nav-text { flex: 1; }
+    .nav-mark { width: 6px; height: 6px; border-radius: 50%; background: transparent; transition: background-color .2s var(--ease); }
+    .nav-link.active .nav-mark { background: var(--accent-v); }
+    .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--border); }
+    .sidebar-note { margin: 0; font-size: var(--fs-xs); line-height: 1.7; color: var(--text2); }
+    .sidebar-meta { margin: 0; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); overflow-wrap: anywhere; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--space-3);
+      min-height: 64px; padding: var(--space-3) var(--space-6);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .icon-btn, .lang-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-width: var(--icon-tap); min-height: var(--icon-tap); padding: 0 var(--space-2);
+      border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text2);
+      transition: background-color .2s var(--ease), color .2s var(--ease);
+    }
+    .icon-btn:hover, .lang-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .lang-btn { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: .04em; min-width: 52px; }
+    .lang-btn .icon { width: var(--icon-sm); height: var(--icon-sm); }
+    .icon-sun { display: none; }
+    .light .icon-sun { display: block; }
+    .light .icon-moon { display: none; }
+    .topbar-title { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+    .topbar-eyebrow { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); letter-spacing: .06em; line-height: 1.4; }
+    .topbar-current { font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-tools { display: flex; align-items: center; gap: var(--space-1); }
+    .clock { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-2); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-e); flex: 0 0 auto; }
+    .content { width: 100%; max-width: 1180px; margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-12); }
+    .section { scroll-margin-top: 88px; }
+    .section + .section { margin-top: var(--space-12); padding-top: var(--space-10); border-top: 1px solid var(--border); }
+    .eyebrow { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; color: var(--text2); }
+    .eyebrow .sep { color: var(--text2); }
+    .eyebrow-line { width: 24px; height: 1px; background: var(--accent-v); display: inline-block; }
+    h1, h2, h3 { text-wrap: balance; }
+    h1, h2 { font-family: var(--font-display); font-weight: var(--fw-semibold); }
+    h2 { margin: var(--space-2) 0 0; font-size: var(--fs-section); line-height: 1.15; letter-spacing: -.02em; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; }
+    .section-desc { margin: 0; max-width: 54ch; color: var(--text2); font-size: var(--fs-base); line-height: 1.7; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); align-items: center; gap: var(--space-10); padding: var(--space-6) 0 var(--space-10); container-type: inline-size; }
+    .hero-copy h1 { margin: var(--space-4) 0; font-size: var(--fs-display); line-height: 1.08; letter-spacing: -.025em; }
+    .hero-tagline { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); line-height: 1.4; letter-spacing: -.01em; color: var(--text); }
+    .hero-lead { margin: var(--space-3) 0 0; max-width: 58ch; color: var(--text2); font-size: var(--fs-base); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--icon-tap); padding: 0 var(--space-5); border-radius: var(--radius-sm); border: 1px solid transparent; text-decoration: none; font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.2; transition: transform .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+    .btn .icon { width: var(--icon-sm); height: var(--icon-sm); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: var(--accent-v); border-color: var(--accent-v); color: var(--on-accent); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent-v) 86%, var(--text)); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .hero-note { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-6) 0 0; font-size: var(--fs-xs); color: var(--text2); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-e); flex: 0 0 auto; }
+    .hero-art { position: relative; display: grid; place-items: center; }
+    .hero-art::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent-v) 12%, transparent), transparent 66%); pointer-events: none; }
+    .hero-art svg { position: relative; width: 100%; height: auto; display: block; }
+    @container (max-width: 860px) { .hero-art { display: none; } }
+    .art-ring { fill: none; stroke: var(--border-hover); }
+    .art-orbit { fill: none; stroke: var(--border); stroke-dasharray: 3 8; }
+    .art-core { fill: var(--surface); stroke: var(--border-hover); }
+    .art-node-disc { fill: var(--bg2); stroke: var(--border-hover); }
+    .art-node-dot { fill: var(--accent-c); }
+    .art-node-dot-v { fill: var(--accent-v); }
+    .art-label { fill: var(--text); font-family: var(--font); font-size: 18px; font-weight: 600; }
+    .art-core-title { fill: var(--text); font-family: var(--font-display); font-size: 30px; font-weight: 600; }
+    .art-core-sub { fill: var(--text2); font-family: var(--font-mono); font-size: 16px; letter-spacing: .08em; }
+    .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-4); padding: var(--space-5) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stat-item { padding: 0 var(--space-5); border-left: 1px solid var(--border); min-width: 0; }
+    .stat-item:first-child { border-left: 0; padding-left: 0; }
+    .stat-num { display: block; font-family: var(--font-display); font-size: var(--fs-xl); line-height: 1.3; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .stat-label { display: block; margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--text2); }
+    .cap-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+    .cap-item { padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .cap-num { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); }
+    .cap-item p { margin: var(--space-3) 0 0; font-size: var(--fs-base); line-height: 1.7; }
+    .runtime-note { margin-top: var(--space-5); padding: var(--space-4) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); display: flex; flex-direction: column; gap: var(--space-2); }
+    .runtime-note strong { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--text2); font-weight: 500; }
+    .runtime-note p { margin: 0; font-size: var(--fs-sm); color: var(--text2); line-height: 1.75; }
+    .stack-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr); gap: var(--space-8); margin-top: var(--space-6); align-items: start; }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .tag-cloud span { display: inline-flex; align-items: center; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-size: var(--fs-sm); color: var(--text); line-height: 1.4; }
+    .fact-list { margin: 0; display: flex; flex-direction: column; }
+    .fact-row { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+    .fact-row:last-child { border-bottom: 1px solid var(--border); }
+    .fact-row dt { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); letter-spacing: .04em; }
+    .fact-row dd { margin: 0; font-size: var(--fs-sm); color: var(--text); text-align: right; overflow-wrap: anywhere; }
+    .repo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
+    .repo-card { padding: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); display: flex; flex-direction: column; gap: var(--space-3); }
+    .repo-card .eyebrow { margin-bottom: var(--space-1); }
+    .repo-card h3 { margin: 0; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: var(--fw-semibold); line-height: 1.35; overflow-wrap: anywhere; }
+    .repo-url { margin: 0; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text2); overflow-wrap: anywhere; }
+    .repo-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+    .status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+    .status-item { padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .status-head { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+    .status-head i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-e); flex: 0 0 auto; }
+    .status-item p { margin: var(--space-2) 0 0; font-size: var(--fs-sm); color: var(--text2); line-height: 1.7; }
+    .site-footer { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); color: var(--text2); font-size: var(--fs-sm); line-height: 1.8; }
+    .footer-brand { display: flex; flex-direction: column; gap: 2px; }
+    .footer-brand strong { color: var(--text); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+    .footer-meta { text-align: right; }
+    .footer-meta a { color: var(--accent-c); text-decoration: none; display: inline-flex; align-items: center; min-height: 28px; padding: 0 2px; }
+    .footer-meta a:hover { text-decoration: underline; }
+    .toast { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: 80; max-width: min(420px, calc(100vw - 40px)); padding: var(--space-3) var(--space-4); border: 1px solid var(--border-hover); border-radius: var(--radius-sm); background: var(--bg3); color: var(--text); box-shadow: var(--shadow-lg); font-size: var(--fs-sm); line-height: 1.5; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s var(--ease), transform .2s var(--ease); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero { gap: var(--space-6); }
+      .stack-wrap { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); width: min(var(--sidebar-w), 86vw); box-shadow: var(--shadow-xl); }
+      .app.nav-open .sidebar { transform: translateX(0); }
+      .app.nav-open .sidebar-overlay { opacity: 1; pointer-events: auto; }
+      .main { margin-left: 0; }
+      .topbar { padding: var(--space-2) var(--space-4); }
+      .clock, .topbar-eyebrow { display: none; }
+      .content { padding: var(--space-5) var(--space-4) var(--space-10); }
+      .hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-4); }
+      .section + .section { margin-top: var(--space-10); padding-top: var(--space-8); }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-5); }
+      .stat-item { padding: 0 var(--space-4); }
+      .stat-item:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .stat-item:nth-child(-n+2) { padding-bottom: var(--space-4); border-bottom: 1px solid var(--border); }
+      .cap-list, .repo-grid, .status-grid { grid-template-columns: minmax(0, 1fr); }
+      .footer-meta { text-align: left; }
+    }
+    @media (max-width: 480px) {
+      #shareBtn { display: none; }
+      .topbar-tools { gap: 0; }
+      .hero-actions .btn { width: 100%; }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .nav-link, .btn, .icon-btn, .lang-btn { min-height: var(--icon-tap); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+  <script>
+    function initTheme() {
+      try { if (localStorage.getItem('yyc3:theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+    }
+    initTheme();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#overview" data-i18n="skip.link">跳到主要内容</a>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="项目导航" data-i18n-aria="a11y.sidebar">
+      <a class="brand" href="#overview" aria-label="项目首页" data-i18n-aria="brand.aria">
+        <span class="logo-mark" aria-hidden="true">W</span>
+        <span class="brand-copy">
+          <strong data-i18n="brand.kicker">YYC³ 项目门户</strong>
+          <span class="brand-sub" id="brandRepo"></span>
+        </span>
+      </a>
+      <div><span class="side-pill" data-i18n="side.portal">静态项目门户</span></div>
+      <nav class="nav" aria-label="主导航" data-i18n-aria="nav.label">
+        <a class="nav-link active" href="#overview" data-nav="overview" aria-current="location"><span class="nav-num">01</span><span class="nav-text" data-i18n="nav.overview">总览</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#capabilities" data-nav="capabilities"><span class="nav-num">02</span><span class="nav-text" data-i18n="nav.capabilities">能力概览</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#stack" data-nav="stack"><span class="nav-num">03</span><span class="nav-text" data-i18n="nav.stack">技术栈</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#repo" data-nav="repo"><span class="nav-num">04</span><span class="nav-text" data-i18n="nav.repo">仓库与访问</span><span class="nav-mark" aria-hidden="true"></span></a>
+        <a class="nav-link" href="#status" data-nav="status"><span class="nav-num">05</span><span class="nav-text" data-i18n="nav.status">门户状态</span><span class="nav-mark" aria-hidden="true"></span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <p class="sidebar-note" data-i18n="side.note">项目本体不通过 GitHub Pages 运行；本页为公开门户与索引。</p>
+        <p class="sidebar-meta" id="sideDomain"></p>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+    <div class="main" id="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="切换导航" data-i18n-aria="a11y.menu" aria-controls="sidebar" aria-expanded="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <div class="topbar-title">
+          <span class="topbar-eyebrow">PROJECT PORTAL</span>
+          <span class="topbar-current" id="pageTitle">总览</span>
+        </div>
+        <div class="topbar-tools">
+          <div class="clock" aria-label="当前时间" data-i18n-aria="a11y.clock"><span class="pulse-dot" aria-hidden="true"></span><time id="clock">--:--:--</time></div>
+          <button class="icon-btn" id="shareBtn" type="button" aria-label="分享页面" data-i18n-aria="a11y.share">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="m8.2 10.8 7.6-4.4m0 11.2-7.6-4.4"></path></svg>
+          </button>
+          <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言" data-i18n-aria="a11y.lang">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"></path></svg>
+            <span id="langLabel">EN</span>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题" data-i18n-aria="a11y.theme">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.2 8.2 0 1 0 20 14.5z"></path></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </button>
+        </div>
+      </header>
+      <main class="content" id="content">
+        <section class="section hero" id="overview" data-od-id="hero" aria-labelledby="heroTitle">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span id="heroCat"></span><span class="sep">/</span><span data-i18n="hero.kicker">静态项目门户</span></p>
+            <h1 id="heroTitle"></h1>
+            <p class="hero-tagline" id="heroTagline"></p>
+            <p class="hero-lead" id="heroLead"></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" id="heroRepoBtn" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m8-1v6H5V6h6"></path></svg>
+                <span data-i18n="hero.ctaRepo">查看 GitHub 仓库</span>
+              </a>
+              <a class="btn btn-ghost" href="#capabilities"><span data-i18n="hero.ctaCap">浏览项目能力</span></a>
+            </div>
+            <p class="hero-note"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.note">由 YYC³ Team 维护 · 静态门户</span></p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 560 520" role="presentation">
+              <circle class="art-ring" cx="280" cy="260" r="206" stroke-width="1"></circle>
+              <circle class="art-orbit" cx="280" cy="260" r="146" stroke-width="1"></circle>
+              <circle class="art-ring" cx="280" cy="260" r="88" stroke-width="1"></circle>
+              <path class="art-orbit" d="M280 54v34M466 300h-44M280 466v-34M94 300h44" stroke-dasharray="0"></path>
+              <circle class="art-core" cx="280" cy="260" r="86" stroke-width="1"></circle>
+              <text class="art-core-title" x="280" y="256" text-anchor="middle" id="artCore">W</text>
+              <text class="art-core-sub" x="280" y="282" text-anchor="middle">YYC³</text>
+              <g><circle class="art-node-disc" cx="280" cy="38" r="26" stroke-width="1"></circle><circle class="art-node-dot" cx="280" cy="38" r="4"></circle><text class="art-label" x="280" y="14" text-anchor="middle" data-i18n="art.define">定位</text></g>
+              <g><circle class="art-node-disc" cx="490" cy="300" r="26" stroke-width="1"></circle><circle class="art-node-dot-v" cx="490" cy="300" r="4"></circle><text class="art-label" x="490" y="342" text-anchor="middle" data-i18n="art.build">构建</text></g>
+              <g><circle class="art-node-disc" cx="280" cy="482" r="26" stroke-width="1"></circle><circle class="art-node-dot" cx="280" cy="482" r="4"></circle><text class="art-label" x="280" y="510" text-anchor="middle" data-i18n="art.ship">交付</text></g>
+              <g><circle class="art-node-disc" cx="70" cy="300" r="26" stroke-width="1"></circle><circle class="art-node-dot-v" cx="70" cy="300" r="4"></circle><text class="art-label" x="70" y="342" text-anchor="middle" data-i18n="art.run">运行</text></g>
+            </svg>
+          </div>
+        </section>
+        <section class="stat-strip" id="statStrip" aria-label="项目概览" data-i18n-aria="stats.aria" data-od-id="stats"></section>
+        <section class="section" id="capabilities" data-od-id="capabilities" aria-labelledby="capTitle">
+          <div class="section-head">
+            <div><p class="eyebrow">01 / CAPABILITIES</p><h2 id="capTitle" data-i18n="capabilities.title">能力概览</h2></div>
+            <p class="section-desc" data-i18n="capabilities.desc">从项目仓库中归纳的核心能力与交付内容，按当前公开信息整理。</p>
+          </div>
+          <div class="cap-list" id="capList"></div>
+          <div class="runtime-note"><strong data-i18n="capabilities.runtimeLabel">为什么是静态门户</strong><p id="runtimeText"></p></div>
+        </section>
+        <section class="section" id="stack" data-od-id="stack" aria-labelledby="stackTitle">
+          <div class="section-head">
+            <div><p class="eyebrow">02 / STACK &amp; ARCHITECTURE</p><h2 id="stackTitle" data-i18n="stack.title">技术栈与结构</h2></div>
+            <p class="section-desc" data-i18n="stack.desc">主要技术选型、仓库地址与交付形态一目了然。</p>
+          </div>
+          <div class="stack-wrap">
+            <div class="tag-cloud" id="stackTags"></div>
+            <dl class="fact-list" id="factList"></dl>
+          </div>
+        </section>
+        <section class="section" id="repo" data-od-id="repo" aria-labelledby="repoTitle">
+          <div class="section-head">
+            <div><p class="eyebrow">03 / REPOSITORY</p><h2 id="repoTitle" data-i18n="repo.title">仓库与访问</h2></div>
+            <p class="section-desc" data-i18n="repo.desc">从 GitHub 仓库获取源码、文档与发布记录；本页域名仅承载静态门户。</p>
+          </div>
+          <div class="repo-grid">
+            <article class="repo-card">
+              <p class="eyebrow" data-i18n="repo.repoLabel">GitHub 仓库</p>
+              <h3 id="repoName"></h3>
+              <p class="repo-url" id="repoUrl"></p>
+              <div class="repo-actions">
+                <a class="btn btn-ghost" id="repoOpenBtn" target="_blank" rel="noopener noreferrer"><span data-i18n="repo.open">打开仓库</span></a>
+                <button class="btn btn-ghost" type="button" id="copyRepoBtn"><span data-i18n="repo.copy">复制仓库链接</span></button>
+              </div>
+            </article>
+            <article class="repo-card">
+              <p class="eyebrow" data-i18n="repo.pageLabel">本页域名</p>
+              <h3 id="pageDomain"></h3>
+              <p class="repo-url" id="pageUrl"></p>
+              <div class="repo-actions">
+                <a class="btn btn-ghost" id="pageOpenBtn"><span data-i18n="repo.openPage">打开本站</span></a>
+                <button class="btn btn-ghost" type="button" id="copyPageBtn"><span data-i18n="repo.copyPage">复制本站链接</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="status" data-od-id="status" aria-labelledby="statusTitle">
+          <div class="section-head">
+            <div><p class="eyebrow">04 / STATUS</p><h2 id="statusTitle" data-i18n="status.title">门户状态</h2></div>
+            <p class="section-desc" data-i18n="status.desc">静态门户与仓库同步状态；项目本体的运行状态以 GitHub 仓库为准。</p>
+          </div>
+          <div class="status-grid" id="statusGrid"></div>
+        </section>
+        <footer class="site-footer">
+          <div class="footer-brand">
+            <strong>YYC³（YanYuCloudCube™ · 注册商标）</strong>
+            <span>言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future</span>
+            <span>万象归元于云枢 | 深栈智启新纪元 · All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</span>
+          </div>
+          <div class="footer-meta">
+            <div>© 2026 YYC³ Team · <span id="footerDomain"></span></div>
+            <div><a href="mailto:admin@0379.email">admin@0379.email</a></div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const PROJECT = {"repo":"YYC3-Comic-0379-world","domain":"0379-world.yyc3.top","initial":"W","name":{"zh":"0379 世界漫画工程","en":"0379 World Comic Project"},"tagline":{"zh":"围绕 0379 世界观构建的漫画与叙事内容工程。","en":"A comic and narrative content project built around the 0379 universe."},"summary":{"zh":"YYC3-Comic-0379-world 围绕 0379 世界世界观组织漫画与叙事创作资产，借助 Python 工具链处理内容生成与工程流程，持续扩展故事世界。","en":"YYC3-Comic-0379-world organizes comic and narrative assets around the 0379 universe, using Python tooling for content generation and production workflows."},"cat":{"zh":"内容创作","en":"Content Creation"},"stack":["Python","Comic Production","Narrative Design","pip"],"bullets":{"zh":["0379 世界世界观与角色设定资产","漫画与叙事内容的生成式制作流程","Python 脚本与依赖配置","面向连载扩展的内容工程结构"],"en":["0379 universe worldview and character assets","Generative production workflow for comics and narratives","Python scripts and dependency configuration","Content engineering structure for serialized expansion"]},"runtime":{"zh":"本项目是内容生产工程与 Python 工具链，需在本地环境运行；本页仅作为世界观与仓库的静态门户。","en":"This is a content production project with a Python toolchain that runs locally. This page is only a static portal to the universe and repository."}};
+    const I18N = {
+      zh: {
+        'skip.link': '跳到主要内容',
+        'brand.kicker': 'YYC³ 项目门户',
+        'brand.aria': '项目门户首页',
+        'side.portal': '静态项目门户',
+        'side.note': '项目本体不通过 GitHub Pages 运行；本页为公开门户与索引。',
+        'a11y.sidebar': '项目导航', 'a11y.menu': '切换导航', 'a11y.clock': '当前时间', 'a11y.share': '分享页面', 'a11y.lang': '切换语言', 'a11y.theme': '切换主题',
+        'nav.label': '主导航', 'nav.overview': '总览', 'nav.capabilities': '能力概览', 'nav.stack': '技术栈', 'nav.repo': '仓库与访问', 'nav.status': '门户状态',
+        'hero.kicker': '静态项目门户', 'hero.ctaRepo': '查看 GitHub 仓库', 'hero.ctaCap': '浏览项目能力', 'hero.note': '由 YYC³ Team 维护 · 静态门户',
+        'art.define': '定位', 'art.build': '构建', 'art.ship': '交付', 'art.run': '运行',
+        'stats.aria': '项目概览', 'stats.category': '项目分类', 'stats.repo': 'GitHub 仓库', 'stats.domain': '门户域名', 'stats.portal': '交付形态', 'stats.online': '静态门户 · 在线',
+        'capabilities.title': '能力概览', 'capabilities.desc': '从项目仓库中归纳的核心能力与交付内容，按当前公开信息整理。', 'capabilities.runtimeLabel': '为什么是静态门户',
+        'stack.title': '技术栈与结构', 'stack.desc': '主要技术选型、仓库地址与交付形态一目了然。',
+        'repo.title': '仓库与访问', 'repo.desc': '从 GitHub 仓库获取源码、文档与发布记录；本页域名仅承载静态门户。', 'repo.repoLabel': 'GitHub 仓库', 'repo.pageLabel': '本页域名', 'repo.open': '打开仓库', 'repo.copy': '复制仓库链接', 'repo.openPage': '打开本站', 'repo.copyPage': '复制本站链接',
+        'status.title': '门户状态', 'status.desc': '静态门户与仓库同步状态；项目本体的运行状态以 GitHub 仓库为准。',
+        'status.portal': '静态门户', 'status.portalText': '已部署到 GitHub Pages，绑定自定义域并启用强制 HTTPS。',
+        'status.repo': '仓库同步', 'status.repoText': '本地 main 与远程默认分支保持同步；源码与文档以 GitHub 仓库为准。',
+        'status.runtime': '运行形态', 'status.runtimeText': '项目本体需要独立运行时或服务环境，不在 GitHub Pages 上执行。',
+        'status.updated': '最近同步', 'status.updatedText': '2026-12-24 完成门户与域名配置。',
+        'a11y.close': '关闭', 'toast.copied': '链接已复制', 'toast.copyFail': '复制失败，请手动复制地址栏链接', 'toast.shareFail': '分享未完成'
+      },
+      en: {
+        'skip.link': 'Skip to main content',
+        'brand.kicker': 'YYC³ PROJECT PORTAL',
+        'brand.aria': 'Project portal home',
+        'side.portal': 'Static project portal',
+        'side.note': 'The project itself does not run on GitHub Pages; this page is its public portal and index.',
+        'a11y.sidebar': 'Project navigation', 'a11y.menu': 'Toggle navigation', 'a11y.clock': 'Current time', 'a11y.share': 'Share page', 'a11y.lang': 'Switch language', 'a11y.theme': 'Toggle theme',
+        'nav.label': 'Main navigation', 'nav.overview': 'Overview', 'nav.capabilities': 'Capabilities', 'nav.stack': 'Stack', 'nav.repo': 'Repository', 'nav.status': 'Status',
+        'hero.kicker': 'Static Project Portal', 'hero.ctaRepo': 'View GitHub repository', 'hero.ctaCap': 'Explore capabilities', 'hero.note': 'Maintained by YYC³ Team · static portal',
+        'art.define': 'Define', 'art.build': 'Build', 'art.ship': 'Ship', 'art.run': 'Run',
+        'stats.aria': 'Project overview', 'stats.category': 'Category', 'stats.repo': 'GitHub repository', 'stats.domain': 'Portal domain', 'stats.portal': 'Delivery', 'stats.online': 'Static portal · online',
+        'capabilities.title': 'Capabilities', 'capabilities.desc': 'Core capabilities and deliverables summarized from the repository and its public documentation.', 'capabilities.runtimeLabel': 'Why a static portal',
+        'stack.title': 'Stack & Architecture', 'stack.desc': 'Primary technology choices, repository location and delivery format at a glance.',
+        'repo.title': 'Repository & Access', 'repo.desc': 'Get source, docs and release history from GitHub; this domain hosts only the static portal.', 'repo.repoLabel': 'GitHub repository', 'repo.pageLabel': 'Portal domain', 'repo.open': 'Open repository', 'repo.copy': 'Copy repository URL', 'repo.openPage': 'Open portal', 'repo.copyPage': 'Copy portal URL',
+        'status.title': 'Portal Status', 'status.desc': 'Static portal and repository sync status; refer to GitHub for the project runtime status.',
+        'status.portal': 'Static portal', 'status.portalText': 'Deployed on GitHub Pages with a custom domain and enforced HTTPS.',
+        'status.repo': 'Repository sync', 'status.repoText': 'Local main is aligned with the remote default branch; source and docs live on GitHub.',
+        'status.runtime': 'Runtime', 'status.runtimeText': 'The project itself requires a standalone runtime or service environment and does not execute on GitHub Pages.',
+        'status.updated': 'Last sync', 'status.updatedText': 'Portal and domain configured on 2026-12-24.',
+        'a11y.close': 'Close', 'toast.copied': 'Link copied', 'toast.copyFail': 'Copy failed. Please copy the address bar link manually.', 'toast.shareFail': 'Share was not completed'
+      }
+    };
+    let currentLang = 'zh';
+    let currentSection = 'overview';
+    let inited = false;
+    let toastTimer = null;
+    function $(s, r) { return (r || document).querySelector(s); }
+    function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+    function escHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function t(key) { var d = I18N[currentLang] || I18N.zh; if (Object.prototype.hasOwnProperty.call(d, key)) return d[key]; return I18N.zh[key] || key; }
+    function L(v) { if (v == null) return ''; if (typeof v === 'string') return v; return v[currentLang] || v.zh || ''; }
+    function applyStaticI18n() {
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+      document.title = (currentLang === 'zh' ? 'YYC³ 项目门户' : 'YYC³ Project Portal') + ' · ' + L(PROJECT.name);
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', L(PROJECT.tagline));
+      $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+      $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+      var ll = $('#langLabel'); if (ll) ll.textContent = currentLang === 'zh' ? 'EN' : '中';
+    }
+    function renderAll() {
+      var repoUrl = 'https://github.com/YYC-Cube/' + PROJECT.repo;
+      var pageUrl = 'https://' + PROJECT.domain + '/';
+      $('#brandRepo').textContent = PROJECT.repo;
+      $('#sideDomain').textContent = PROJECT.domain;
+      $('#heroCat').textContent = L(PROJECT.cat);
+      $('#heroTitle').textContent = L(PROJECT.name);
+      $('#heroTagline').textContent = L(PROJECT.tagline);
+      $('#heroLead').textContent = L(PROJECT.summary);
+      $('#artCore').textContent = PROJECT.initial;
+      $('#runtimeText').textContent = L(PROJECT.runtime);
+      $('#repoName').textContent = PROJECT.repo;
+      $('#repoUrl').textContent = repoUrl;
+      $('#repoOpenBtn').href = repoUrl;
+      $('#heroRepoBtn').href = repoUrl;
+      $('#pageDomain').textContent = PROJECT.domain;
+      $('#pageUrl').textContent = pageUrl;
+      $('#pageOpenBtn').href = pageUrl;
+      $('#footerDomain').textContent = PROJECT.domain;
+      var stats = [
+        { label: t('stats.category'), value: L(PROJECT.cat) },
+        { label: t('stats.repo'), value: PROJECT.repo },
+        { label: t('stats.domain'), value: PROJECT.domain },
+        { label: t('stats.portal'), value: t('stats.online') }
+      ];
+      $('#statStrip').innerHTML = stats.map(function (s) {
+        return '<div class="stat-item"><span class="stat-num">' + escHtml(s.value) + '</span><span class="stat-label">' + escHtml(s.label) + '</span></div>';
+      }).join('');
+      var bullets = PROJECT.bullets[currentLang] || PROJECT.bullets.zh;
+      $('#capList').innerHTML = bullets.map(function (b, i) {
+        return '<article class="cap-item"><span class="cap-num">0' + (i + 1) + '</span><p>' + escHtml(b) + '</p></article>';
+      }).join('');
+      $('#stackTags').innerHTML = PROJECT.stack.map(function (s) { return '<span>' + escHtml(s) + '</span>'; }).join('');
+      var facts = [
+        [t('stats.repo'), PROJECT.repo],
+        [t('stats.domain'), PROJECT.domain],
+        [t('stats.category'), L(PROJECT.cat)],
+        [t('stats.portal'), t('repo.pageLabel') + ' · GitHub Pages']
+      ];
+      $('#factList').innerHTML = facts.map(function (f) {
+        return '<div class="fact-row"><dt>' + escHtml(f[0]) + '</dt><dd>' + escHtml(f[1]) + '</dd></div>';
+      }).join('');
+      var status = [
+        { title: t('status.portal'), text: t('status.portalText') },
+        { title: t('status.repo'), text: t('status.repoText') },
+        { title: t('status.runtime'), text: t('status.runtimeText') },
+        { title: t('status.updated'), text: t('status.updatedText') }
+      ];
+      $('#statusGrid').innerHTML = status.map(function (s) {
+        return '<article class="status-item"><div class="status-head"><i aria-hidden="true"></i>' + escHtml(s.title) + '</div><p>' + escHtml(s.text) + '</p></article>';
+      }).join('');
+      setActive(currentSection);
+    }
+    function setActive(id) {
+      currentSection = id;
+      $$('.nav-link').forEach(function (a) { var on = a.getAttribute('data-nav') === id; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      var el = $('#pageTitle'); if (el) el.textContent = t('nav.' + id);
+    }
+    function applyThemeMeta() { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()); }
+    function toggleTheme() { var isLight = document.documentElement.classList.toggle('light'); lsSet('yyc3:theme', isLight ? 'light' : 'dark'); applyThemeMeta(); }
+    function setLanguage(lang) { currentLang = lang === 'en' ? 'en' : 'zh'; lsSet('yyc3:portal:lang:v1', currentLang); applyStaticI18n(); renderAll(); }
+    function toast(msg) { var el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3000); }
+    function fallbackCopy(text) { try { var a = document.createElement('textarea'); a.value = text; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.top = '-9999px'; document.body.appendChild(a); a.select(); var ok = document.execCommand('copy'); document.body.removeChild(a); return ok; } catch (e) { return false; } }
+    function copyText(text) { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); }); return Promise.resolve(fallbackCopy(text)); }
+    function sharePage() { var url = location.href; if (navigator.share) { navigator.share({ title: document.title, text: L(PROJECT.tagline), url: url }).catch(function (err) { if (err && err.name === 'AbortError') return; copyText(url).then(function (ok) { toast(ok ? t('toast.copied') : t('toast.copyFail')); }); }); return; } copyText(url).then(function (ok) { toast(ok ? t('toast.copied') : t('toast.copyFail')); }); }
+    function tickClock() { var el = $('#clock'); if (!el) return; var d = new Date(); el.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) { return String(n).padStart(2, '0'); }).join(':'); }
+    function initScrollSpy() {
+      if (!('IntersectionObserver' in window)) return;
+      var obs = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); }); }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+      $$('.section[id]').forEach(function (s) { obs.observe(s); });
+    }
+    function init() {
+      if (inited) return; inited = true;
+      if (lsGet('yyc3:portal:lang:v1') === 'en') currentLang = 'en';
+      if (lsGet('yyc3:theme') === 'light') document.documentElement.classList.add('light');
+      applyStaticI18n(); applyThemeMeta(); renderAll();
+      var app = $('#app'), menuBtn = $('#menuBtn'), overlay = $('#sidebarOverlay');
+      var mq = window.matchMedia('(max-width: 768px)');
+      function syncMenu() { var exp = mq.matches ? app.classList.contains('nav-open') : !app.classList.contains('sidebar-collapsed'); if (menuBtn) menuBtn.setAttribute('aria-expanded', exp ? 'true' : 'false'); }
+      function closeNav() { app.classList.remove('nav-open'); syncMenu(); }
+      if (menuBtn) menuBtn.addEventListener('click', function () { if (mq.matches) app.classList.toggle('nav-open'); else app.classList.toggle('sidebar-collapsed'); syncMenu(); });
+      if (overlay) overlay.addEventListener('click', closeNav);
+      if (mq.addEventListener) mq.addEventListener('change', function () { app.classList.remove('nav-open'); syncMenu(); });
+      syncMenu();
+      $$('.nav-link').forEach(function (a) { a.addEventListener('click', function () { var id = a.getAttribute('data-nav'); if (id) setActive(id); if (mq.matches) closeNav(); }); });
+      var themeBtn = $('#themeBtn'); if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+      var langBtn = $('#langBtn'); if (langBtn) langBtn.addEventListener('click', function () { setLanguage(currentLang === 'zh' ? 'en' : 'zh'); });
+      var shareBtn = $('#shareBtn'); if (shareBtn) shareBtn.addEventListener('click', sharePage);
+      var copyRepoBtn = $('#copyRepoBtn'); if (copyRepoBtn) copyRepoBtn.addEventListener('click', function () { copyText('https://github.com/YYC-Cube/' + PROJECT.repo).then(function (ok) { toast(ok ? t('toast.copied') : t('toast.copyFail')); }); });
+      var copyPageBtn = $('#copyPageBtn'); if (copyPageBtn) copyPageBtn.addEventListener('click', function () { copyText('https://' + PROJECT.domain + '/').then(function (ok) { toast(ok ? t('toast.copied') : t('toast.copyFail')); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && app.classList.contains('nav-open')) closeNav(); });
+      initScrollSpy(); setActive('overview'); tickClock(); setInterval(tickClock, 1000);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  </script>
+</body>
+</html>

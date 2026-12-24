@@ -120,8 +120,9 @@ sys.modules["app.cache"] = app_cache
 
 # ── 导入被测中间件（直接加载 auth.py，绕过 api/middleware/__init__ 连带导入）──
 import importlib.util
+from pathlib import Path
 
-_auth_path = "../core/api/middleware/auth.py"
+_auth_path = str(Path(__file__).resolve().parent.parent / "core" / "api" / "middleware" / "auth.py")
 _spec = importlib.util.spec_from_file_location("yyc3_auth", _auth_path)
 auth_mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(auth_mod)
