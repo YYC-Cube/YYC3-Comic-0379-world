@@ -32,7 +32,8 @@ jobs:
           grep -q '言启象限 | 语枢未来' README.md
           for name in 00-项目现状审核报告.md 01-任务规划与节点目标.md 02-执行日志与进度跟踪.md 03-总结文档与状态同步.md; do
             test -s "docs/yyc3-top-20261224/$name"
-            head -n 1 "docs/yyc3-top-20261224/$name" | grep -qx -- '---'
+            first_line="$(head -n 1 "docs/yyc3-top-20261224/$name" | tr -d '\r')"
+            test "$first_line" = "---"
             grep -q '^file: ' "docs/yyc3-top-20261224/$name"
           done
           for f in CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md LICENSE; do
